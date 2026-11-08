@@ -14,7 +14,7 @@ import java.time.Instant;
 @Getter
 @Setter
 @Table(name = "user_credentials", uniqueConstraints = {
-        @UniqueConstraint(columnNames = "email", name = "uk_credentiald_email"),
+        @UniqueConstraint(columnNames = "email", name = "uk_credentials_email"),
         @UniqueConstraint(columnNames = "username", name = "uk_credentials_username")
 })
 public class UserCredentials {
@@ -23,6 +23,7 @@ public class UserCredentials {
     @Setter(AccessLevel.NONE)
     // Application Side
     private Long id;
+
     // User Side
     @Column(nullable = false, unique = true, length = 254)
     private String email;
